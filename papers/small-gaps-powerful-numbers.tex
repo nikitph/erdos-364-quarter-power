@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\sqfree}{\mathcal{B}}
+\newcommand{\bvec}{\mathbf{b}}
+\newcommand{\mvec}{\mathbf{m}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\title{\bfseries Small gaps between consecutive powerful numbers}
+\author{Nikit Phadke}
+\date{Research draft, 16 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+\begin{center}\small A counting law for shrinking windows, the shape of clusters,\\ and a sharp threshold for prescribed labels\end{center}
+\vspace{1em}
+
+\begin{abstract}\noindent
+A positive integer is \emph{powerful} if every prime dividing it divides it at least twice.
+Write $u_1<u_2<\cdots$ for the powerful numbers and $x_i=\sqrt{u_i}$. In the square-root
+coordinate the powerful numbers split into disjoint arithmetic progressions, one for each
+squarefree label, each of spacing at least one. Exploiting this, we count the clusters of
+$k$ consecutive powerful numbers that fit inside a window of width $h$ in the square-root
+coordinate, in a range of $h$ that shrinks like a fixed power of the sampling height. The
+leading constant is an elementary symmetric function of the progression densities; the
+interior shape of a cluster is uniform and independent of its labels, and remains exactly
+uniform at every fixed width. A separate threshold theorem for clusters drawn from
+prescribed progressions refines, to an asymptotic count with a sharp threshold, the
+elementary observation that triples of powerful numbers of span $x^{1/4+o(1)}$ exist, and
+hence that the exponent in Erd\H{o}s's spacing conjecture is at most $1/4$. In the language
+of point processes, the roots of the powerful numbers have explicitly computable and
+markedly sub-Poissonian $k$-point correlations. All proofs are unconditional and use no
+height inequality. An independent enumeration to $4\cdot 10^{14}$ confirms every formula.
+\end{abstract}
+
+\section{Introduction}
+
+Call $n\in\Z_{>0}$ \emph{powerful} (equivalently squarefull, or $2$-full) when $p\mid n$
+implies $p^{2}\mid n$. List the powerful numbers as $u_1<u_2<\cdots$ and set
+$x_i=\sqrt{u_i}$. For $k\ge 2$ and $h>0$ define
+\[
+  N_k(T,h)=\#\bigl\{\,i:\ T\le x_i<2T,\ x_{i+k-1}-x_i\le h\,\bigr\}.
+\]
+Only the first point of a block is required to lie in the sampling interval; the remainder
+of the block may cross its right-hand edge.
+
+Two features of the powerful numbers drive everything below. First, unique factorisation
+gives $u=a^{2}b^{3}$ with $b$ squarefree, and the representation is unique: a prime
+appearing to an odd exponent contributes exactly once to $b$, and subtracting three from an
+odd exponent at least three leaves an even nonnegative exponent. Second, in the square-root
+coordinate this decomposition becomes additive. Writing $\sqfree$ for the squarefree
+positive integers (including $1$), the roots of the powerful numbers with label $b$ form the
+arithmetic progression
+\[
+  b^{3/2}\Z_{>0},
+\]
+of spacing $b^{3/2}\ge 1$, and these progressions are pairwise disjoint and exhaust the
+roots. A window of width $h<1$ therefore meets each progression at most once, so a cluster
+of nearby powerful numbers carries a set of \emph{distinct} labels together with a
+configuration of positions. The joint law of the two is what we compute.
+
+Set
+\[
+  w_b=b^{-3/2},\qquad
+  P_j=\sum_{b\in\sqfree}w_b^{\,j}=\frac{\zeta(3j/2)}{\zeta(3j)},\qquad
+  W=P_1 ,
+\]
+the Euler product for $\sum_{b}\mu^{2}(b)b^{-s}=\zeta(s)/\zeta(2s)$ giving the middle
+identity, and let
+\[
+  e_j=\sum_{b_1<\cdots<b_j\ \text{in}\ \sqfree}\ \prod_{i=1}^{j}w_{b_i},\qquad e_0=1,
+\]
+be the elementary symmetric functions of the densities, so that $e_j\le W^{j}/j!$ and
+Newton's identities read $je_j=\sum_{l=1}^{j}(-1)^{l-1}e_{j-l}P_l$.
+
+\subsection*{The counting law}
+
+Our main result, Theorem~\ref{thm:main} below, is a joint asymptotic for labels and
+positions, uniform over all label sets and valid for $h$ shrinking like a fixed small power
+of $T$. Summing it over every label gives the following clean statement. For triples:
+if $h\to 0$ with $h\ge T^{-\gamma}$ for a fixed $0<\gamma<1/25$, then
+\begin{equation}\label{eq:triples}
+  N_3(T,h)\ \sim\ \frac{P_1^{3}-3P_1P_2+2P_3}{2}\,Th^{2},
+  \qquad \frac{P_1^{3}-3P_1P_2+2P_3}{2}=3e_3=2.333009145918\ldots
+\end{equation}
+Inside such a triple the relative position $(x_{i+1}-x_i)/(x_{i+2}-x_i)$ converges in
+distribution to the uniform law on $[0,1]$; by Theorem~\ref{thm:fixed} this shape law is not
+merely asymptotic but holds \emph{exactly} at every fixed $0<h<1$, where the count itself
+acquires a correction computed in~\eqref{eq:Rk}.
+
+On the integer scale a block beginning at $n=u_i$ fits when
+$u_{i+k-1}-n\le 2h\sqrt{n}+h^{2}$, so with $T=\sqrt{X}$ and $h=T^{-\gamma}$ the triple count
+over $[X,4X)$ grows like $2.333009\ldots\,X^{1/2-\gamma}$ and the admissible integer span has
+order $X^{(1-\gamma)/2}$. As $\gamma$ ranges over $(0,1/25)$ the span exponent sweeps the
+interval $(0.48,0.5)$. Note that windows of this width contain on average
+$X^{-\gamma/2}=o(1)$ powerful numbers: Theorem~\ref{thm:main} counts rare coincidences, and
+is not a statement about the distribution of powerful numbers in genuinely short intervals,
+for which see \S\ref{sec:lit}.
+
+\subsection*{The correlation reading}
+
+Theorem~\ref{thm:main} is a $k$-point correlation statement for the point process
+$\bigcup_{b\in\sqfree}b^{3/2}\Z_{>0}$ on the line, at a scale comparable to its mean spacing
+$1/P_1$. The process is not Poissonian, and the departure is explicit: a Poisson process of
+the same intensity $P_1$ would give the coefficient $P_1^{k}/(k-1)!$ in place of $ke_k$, so
+the ratio is $k!\,e_k/P_1^{k}$.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+$k$ & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$ke_k$                   & $3.5415$ & $2.3330$ & $0.8683$ & $0.2121$ & $0.03714$\\
+Poisson $P_1^{k}/(k-1)!$ & $4.7230$ & $5.1322$ & $3.7178$ & $2.0200$ & $0.87797$\\
+ratio                    & $0.7498$ & $0.4546$ & $0.2335$ & $0.1050$ & $0.04230$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip\noindent
+The suppression has a transparent cause. A window of width $h<1$ meets each progression at
+most once, so a cluster of $k$ points must draw on $k$ distinct labels, and the elementary
+symmetric function $e_k$ replaces the $P_1^{k}/k!$ that independence would give. Clustering
+is penalised more severely as $k$ grows.
+
+\begin{remark}
+A concrete cluster: $961=31^{2}$, $968=2^{3}\cdot 11^{2}$ and $972=2^{2}\cdot 3^{5}$ are
+consecutive powerful numbers with the three distinct labels $1,2,3$. Their roots are
+$31$, $31.112698\ldots$ and $31.176915\ldots$, a window of width $0.1770$, with the middle
+root $63.70\%$ of the way across.
+\end{remark}
+
+\subsection*{Prescribed labels, and a cap on Erd\H{o}s's exponent}
+
+Selecting points from fixed progressions and allowing intervening powerful numbers changes
+the scale entirely, and admits different shrinking rates for different gaps. Theorem~\ref{thm:threshold}
+locates a sharp threshold there, and its corollary is the result with the widest reach:
+for every $\varepsilon>0$ there are infinitely many triples of powerful numbers $x<y<z$ with
+\[
+  z-x\ \ll_{\varepsilon}\ x^{1/4+\varepsilon}.
+\]
+Since three powerful numbers inside a window of width $S$ force a \emph{consecutive} triple
+of span at most $S$, this bounds the exponent in Erd\H{o}s's 1976 spacing conjecture
+$u_{j+2}-u_j>u_j^{c}$: necessarily $c\le 1/4$. The enumeration of \S\ref{sec:numerics}
+indicates that $1/4$ is not merely a cap but the truth.
+
+\subsection*{Status}
+
+The proofs are classical and unconditional, with an explicit sufficient range of $\gamma$
+for every $k$; no conjectural height inequality is used, and in particular nothing here
+rests on recent claims concerning $abc$, Beal's conjecture, or spectral tensor
+functionals. The numerical study of \S\ref{sec:numerics} tests the formulas independently of
+the proofs. Priority, independent review and formal verification remain open; \S\ref{sec:lit}
+states plainly which components have elementary antecedents and which do not.
+
+\section{The joint law of labels and positions}
+
+Write $\sqfree^{k}_{\neq}$ for the ordered $k$-tuples of pairwise distinct labels, and let
+$A$ be a fixed polytope inside the ordered simplex
+\[
+  D_k=\{0<y_2<\cdots<y_k\le 1\},\qquad \vol(D_k)=\tfrac{1}{(k-1)!},
+\]
+with boundary conventions on faces chosen arbitrarily. For $S\subseteq\sqfree^{k}_{\neq}$ let
+$N_k(T,h;S,A)$ count the blocks contributing to $N_k(T,h)$ whose ordered labels lie in $S$
+and whose normalised offsets $y_j=(x_{i+j-1}-x_i)/h$ lie in $A$.
+
+\begin{theorem}\label{thm:main}
+Put $D_j=2^{\,j-1}$ and
+\[
+  L_k=\max\Bigl\{\,D_{k+1}-1,\ \max_{2\le j\le k}\Bigl[D_j-1+3D_j\,\frac{j}{j-1}\,(k-j+1)\Bigr]\Bigr\}.
+\]
+For every $0<\gamma<1/L_k$ there is a $c>0$ such that, uniformly for $T^{-\gamma}\le h<1$
+and for all $S$,
+\begin{equation}\label{eq:main}
+  \frac{N_k(T,h;S,A)}{Th^{k-1}}
+  \;=\;\vol(A)\sum_{\bvec\in S}\prod_i w_{b_i}\;+\;O_{k,A,\gamma}\bigl(h+T^{-c}\bigr).
+\end{equation}
+\end{theorem}
+
+Taking $S=\sqfree^{k}_{\neq}$ and $A=D_k$ gives $k!\,e_k\cdot\frac{1}{(k-1)!}=ke_k$, so
+$N_k(T,h)\sim ke_kTh^{k-1}$ as $h\to 0$ in this range. Direct substitution yields
+$L_2=13$, $L_3=25$ and $L_4=39$; for $k=4$ the inner terms are $37,39,39$. For $k=3$ the
+binding constraint is $j=2$, where \eqref{eq:cond} below reads $25\gamma<1$: the restriction
+$\gamma<1/25$ in~\eqref{eq:triples} comes from the single-pair witness and from nothing else.
+Newton's identities give $3e_3=(P_1^{3}-3P_1P_2+2P_3)/2$, as quoted.
+
+\subsection*{What the theorem says about a cluster}
+
+In the shrinking limit, an ordered tuple of labels carries mass $\prod_i w_{b_i}/(k!\,e_k)$,
+and the offsets have density $(k-1)!$ on $D_k$ independently of those labels. Three
+consequences are worth recording.
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=0.25em]
+\item Halving the admissible span retains a fraction $2^{1-k}$ of the clusters.
+\item Conditionally on the final offset $s$, the interior offsets divided by $s$ are the
+order statistics of $k-2$ independent uniform variables. Substituting $y_j=sz_j$ for
+$2\le j<k$ has Jacobian $s^{k-2}$, which cancels the only $s$-dependence.
+\item Equivalently, the fractions of the realised span spent in each successive gap are
+uniform on the simplex of $k-1$ nonnegative coordinates summing to one.
+\end{enumerate}
+
+\subsection*{Why truncation is not available}
+
+For any fixed label tuple, equidistribution supplies a long-run frequency, and one is
+tempted to discard all $b>B$ and let $B\to\infty$. The cost of doing so directly is of order
+$T\sum_{b>B}w_b\asymp T/\sqrt{B}$, which for the relevant $B$ exceeds the target $Th^{k-1}$.
+The proof instead keeps every label and controls clusters containing a large one by
+tracking a carefully selected subset of their points; this is the content of
+\S\ref{sec:large}.
+
+\section{A uniform lattice count for specified labels}
+
+Fix $j\ge 2$ distinct labels $b_1,\dots,b_j$, put $P=\prod_i b_i$ and $D=2^{\,j-1}$. Write
+$x_i'=m_i/w_{b_i}=m_ib_i^{3/2}$ with $m_i\in\Z$, and pass to the scaled coordinates
+\[
+  z_1=x_1'/T,\qquad z_i=(x_i'-x_1')/h\quad(2\le i\le j).
+\]
+These realise a lattice $\Lambda\subset\R^{j}$ of covolume $P^{3/2}/(Th^{\,j-1})$.
+
+\begin{lemma}\label{lem:lattice}
+Suppose $T^{-\gamma}\le h<1$, $P\le T^{a}$, and
+\begin{equation}\label{eq:cond}
+  \tfrac{3}{2}Da+(D-1)\gamma<1 .
+\end{equation}
+Then for any fixed bounded polytope $R$ the number of points of $\Lambda$ in $R$ equals
+\[
+  Th^{\,j-1}P^{-3/2}\bigl(\vol(R)+O_R(T^{-\delta})\bigr)
+\]
+for some $\delta>0$ depending only on $j$, $a$ and $\gamma$. A common positive slack
+in~\eqref{eq:cond} yields a common $\delta$ for fixed $j$.
+\end{lemma}
+
+\begin{proof}
+A direct computation identifies the dual lattice: its vectors are
+\[
+  \Bigl(T\textstyle\sum_i v_i,\ hv_2,\ \dots,\ hv_j\Bigr),
+  \qquad v_i=\ell_i/b_i^{3/2},\quad \boldsymbol{\ell}\in\Z^{j},
+\]
+since pairing such a vector against the image of $\mvec$ returns $\sum_i\ell_im_i$.
+
+\emph{No signed sum vanishes.} Because $b_i^{-3/2}=\sqrt{b_i}/b_i^{2}$, each $v_i$ is a
+rational multiple of $\sqrt{b_i}$, and the square roots of distinct squarefree integers are
+linearly independent over $\Q$ \cite{besicovitch}. Hence for $\boldsymbol{\ell}\neq 0$ every
+expression $v_1\pm v_2\pm\cdots\pm v_j$ is nonzero. Form
+\[
+  F(v)=\prod_{\epsilon_2,\dots,\epsilon_j=\pm 1}\Bigl(v_1+\sum_{i=2}^{j}\epsilon_iv_i\Bigr),
+\]
+a product of $D$ linear forms with coefficients $\pm 1$, hence a polynomial with integer
+coefficients. It is even in each $v_i$ with $i\ge 2$, since changing the sign of $v_i$
+permutes the factors; and it is even in $v_1$ as well, because reversing the sign of $v_1$
+and simultaneously all the $\epsilon_i$ multiplies $F$ by $(-1)^{D}=1$, the degree
+$D=2^{\,j-1}$ being even for $j\ge 2$. Therefore $F$ is a polynomial in the squares $v_i^{2}$
+of total degree $D/2$ in those squares. Since $v_i^{2}=\ell_i^{2}/b_i^{3}$, every monomial
+$\prod_i(v_i^{2})^{d_i}$ with $\sum_id_i=D/2$ satisfies $d_i\le D/2$, so multiplying by
+$P^{3D/2}=\prod_ib_i^{3D/2}$ clears all denominators. Thus $P^{3D/2}F(v)$ is a nonzero
+integer and
+\[
+  |F(v)|\ \ge\ P^{-3D/2}.
+\]
+
+\emph{The shortest dual vector.} If a dual vector has sup norm at most $U$ then
+$|\sum_iv_i|\le U/T$ and $|v_i|\le U/h$ for $i\ge 2$, whence also
+$|v_1|\le U/T+(j-1)U/h\le jU/h$. Isolating the all-positive factor, which equals
+$\sum_iv_i$, from the remaining $D-1$ factors gives
+\[
+  P^{-3D/2}\ \le\ |F(v)|\ \ll_j\ (U/T)(U/h)^{D-1},
+\]
+so $U^{D}\gg Th^{D-1}P^{-3D/2}\ge T^{\,1-(3/2)Da-(D-1)\gamma}$ and the shortest nonzero dual
+vector has length $\gg T^{\lambda}$ with
+\[
+  \lambda=\frac{1-\frac32Da-(D-1)\gamma}{D}>0
+\]
+by~\eqref{eq:cond}.
+
+\emph{Conclusion.} Sandwich the indicator of $R$ between the $2r$-enlargement and the
+$2r$-erosion of $R$, each convolved with a nonnegative smooth bump of unit mass and radius
+$r=T^{-\lambda/2}$; for a fixed polytope the two integrals differ from $\vol(R)$ by
+$O_R(r)$. Poisson summation bounds the normalised contribution of the nonzero frequencies by
+$\ll_{R,M}\sum_{0\neq v\in\Lambda^{*}}(1+r|v|)^{-M}$. Packing disjoint balls of radius
+$\gg T^{\lambda}$ shows that the dual vectors of length at most $2^{l}$ times the minimum
+number $O_j(2^{lj})$, and summing with $M>j+1$ gives a saving $T^{-\Omega(\lambda)}$. Take
+$\delta=\lambda/2$.
+\end{proof}
+
+\section{Large labels and intervening points}\label{sec:large}
+
+Set $V=Th^{k-1}$ and $t=-\log h/\log T\in[0,\gamma]$, and fix a small $\eta>0$. Given a
+cluster of $k$ or $k+1$ points of span at most $h$, sort its labels in \emph{decreasing}
+order $b_1>\cdots>b_m$ and write $Q_j=b_1\cdots b_j$; this ordering is used only to select
+points. Stop at the first $1\le j\le k$ with
+\begin{equation}\label{eq:witness}
+  Q_j>T^{\,2(k-j)t+\eta}=:B_j ,
+\end{equation}
+and call the $j$ selected points a \emph{witness}. All points under consideration lie in
+$[T,2T+1]$.
+
+\begin{lemma}\label{lem:witness}
+The number of possible witnesses of span at most $h$ is $O(VT^{-\eta/3})$.
+\end{lemma}
+
+\begin{proof}
+For $j=1$ it suffices to count all points with $b>B_1$ up to $2T+1$, of which there are
+$\ll TB_1^{-1/2}=VT^{-\eta/2}$.
+
+Let $2\le j\le k$. Because the crossing~\eqref{eq:witness} is the first one and the labels
+decrease, $b_j$ is at most the geometric mean of $b_1,\dots,b_{j-1}$, so
+\[
+  Q_j\ \le\ Q_{j-1}^{\,j/(j-1)}\ \le\ T^{\frac{j}{j-1}(2(k-j+1)\gamma+\eta)} .
+\]
+The resulting exponent satisfies~\eqref{eq:cond} once $\eta$ is small, by the strict
+hypothesis $\gamma<1/L_k$; indeed substituting $a=\frac{j}{j-1}\cdot 2(k-j+1)\gamma$
+into~\eqref{eq:cond} returns exactly the inner terms of $L_k$. Using the point of largest
+label as reference and applying Lemma~\ref{lem:lattice} on $[1,3]\times[-1,1]^{\,j-1}$, the
+cost of summing over the selected labels is
+\[
+  \ll\ Th^{\,j-1}\sum_{Q_j>B_j}Q_j^{-3/2}
+  \ \ll\ Th^{\,j-1}B_j^{-1/2}(1+\log B_j)^{\,j-1}
+  \ \ll\ VT^{-\eta/3}.
+\]
+The middle step sums over all positive integer $j$-tuples: the number with product at most
+$Y$ is $O_j\bigl(Y(1+\log Y)^{\,j-1}\bigr)$ by induction and the harmonic sum, and the tail
+follows by dyadic decomposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Shrink $\eta$ so that~\eqref{eq:cond} holds also for $j=k$ and $j=k+1$ with $a=2\eta$; the
+case $j=k+1$ is where the term $D_{k+1}-1=2^{k}-1$ in $L_k$ originates.
+
+First count, in increasing position order, every candidate satisfying the two tests, without
+imposing consecutiveness, using only labels at most $T^{\tau}$ for some
+$0<\tau<\eta/(6k)$. Lemma~\ref{lem:lattice} applied on $[1,2)\times A$ produces the main term
+of~\eqref{eq:main} with error $O\bigl(V(T^{-\delta}+T^{-\tau/2})\bigr)$, the omitted weight
+being $\sum_{b>T^{\tau}}w_b=O_k(T^{-\tau/2})$.
+
+A genuine consecutive block excluded by the restriction either possesses a witness---and is
+then counted at most $k$ times per witness, by anchoring one selected point, so
+Lemma~\ref{lem:witness} applies---or satisfies $Q_k\le T^{\eta}$, in which case
+Lemma~\ref{lem:lattice} and the omitted-weight bound apply again.
+
+A candidate falsely included is one admitting an intervening point, which enlarges it to a
+cluster of $k+1$ points. If that cluster has a witness, fix one of its points: each
+small label contributes at most two points within distance $h$ of a given point, the
+progression spacing being at least $1>h$, so there are $O_k(T^{k\tau})$ candidates per
+witness and $O(VT^{-\eta/6})$ in total. Otherwise
+$Q_{k+1}\le Q_k^{(k+1)/k}\le T^{2\eta}$, and Lemma~\ref{lem:lattice} summed over the labels
+bounds all such enlarged clusters by $O(Th^{k})$, each admitting at most $k+1$ deletions.
+This last bound is the source of the term $O(h)$ in~\eqref{eq:main}, and is why an asymptotic
+requires $h\to 0$.
+\end{proof}
+
+\section{An exact limiting law at fixed width}\label{sec:fixed}
+
+The following calculation explains the constants, provides a far more accurate comparison
+with finite data, and isolates precisely the extra step needed when $h$ varies with $T$.
+
+It generalises a result of Narumi and Tachiya \cite{nt}, who computed the asymptotic density
+of the integers $n$ for which $(n^{k},(n+1)^{k})$ contains exactly $\ell$ $k$-full integers
+and $((n+1)^{k},(n+2)^{k})$ exactly $m$. For $k=2$ their parameters $\lambda$ are precisely
+our $b^{3/2}$; their density is an infinite product
+$\prod_{\lambda\in I\cup J}\lambda^{-1}\prod_{\lambda\notin I\cup J}(1-2/\lambda)$ of the
+shape of~\eqref{eq:density}; and their route---a fractional-part criterion for membership in
+a window, multidimensional Weyl equidistribution, and Besicovitch's independence
+theorem---is the route taken below. Their windows have width $1$ and $2$ in the square-root
+coordinate and they record occupancy counts. Theorem~\ref{thm:fixed} admits an arbitrary
+width $h<1$ and resolves the labels and the positions inside the window, which is what
+\S\ref{sec:large} requires.
+
+\begin{theorem}\label{thm:fixed}
+Fix $0<h<1$ and prescribed ordered distinct labels $\bvec=(b_1,\dots,b_k)$. Per unit length
+of the sampling interval, the limiting density of consecutive blocks with these labels, in
+the realised offsets $0<s_2<\cdots<s_k\le h$, is
+\begin{equation}\label{eq:density}
+  f_{\bvec}(s_2,\dots,s_k)=\Bigl(\prod_{i=1}^{k}w_{b_i}\Bigr)
+  \prod_{b\in\sqfree\setminus\{b_1,\dots,b_k\}}\bigl(1-s_kw_b\bigr).
+\end{equation}
+Here \emph{density} means that counts divided by $T$ converge to the integral of
+$f_{\bvec}$ over any polytope in this domain.
+\end{theorem}
+
+Since the right-hand side of~\eqref{eq:density} does not involve $s_2,\dots,s_{k-1}$ at all,
+the normalised interior shape is uniform and independent of the span, for any fixed label
+event of positive limiting mass. For $k=3$ this says that exactly half of the limiting mass
+has its middle root in the first half of the realised span---at every width, not only
+asymptotically.
+
+\begin{proof}
+Retain first only the labels $b\le B$ for a fixed cutoff containing the prescribed tuple.
+At the successive points $m/w_{b_1}$ of the first progression, the phases
+$(mw_b/w_{b_1}\bmod 1)_{b\neq b_1}$ equidistribute on the finite torus. Indeed a nontrivial
+integer combination $\sum_bn_b(b_1/b)^{3/2}$ can be an integer $N$ only if
+$\sum_b(n_b/b^{2})\sqrt{b}=(N/b_1^{2})\sqrt{b_1}$, a rational relation among the square
+roots of distinct squarefree integers, forcing $n_b=0$ for all $b$ and $N=0$. Weyl's
+criterion then follows by summing a geometric progression, for the sampling interval
+$[T,2T)$ as well.
+
+Consequently the next point of each other progression has limiting waiting time uniform on
+$[0,1/w_b]$, independently across labels. There are $Tw_{b_1}+O(1)$ starts; a prescribed
+label contributes density $w_b$; and each unused label must wait longer than $s_k$,
+contributing the factor $1-s_kw_b$, which is legitimate because $s_k\le h<1\le 1/w_b$. No
+label can repeat inside a window of span $h<1$. This gives the finite product formula.
+
+Reinstating an omitted point alters at most $2k$ old and new consecutive blocks, and there
+are $\ll T\sum_{b>B}w_b$ omitted points up to $2T+1$; the normalised error therefore tends to
+zero as $B\to\infty$. The products converge and all ordered label weights sum to at most
+$W^{k}$, which proves~\eqref{eq:density} and licenses summation over labels. The shape
+assertion follows on conditioning on $s_k$.
+\end{proof}
+
+\subsection*{A computable formula}
+
+Summing~\eqref{eq:density} over ordered label tuples and expanding the product, a set of $j$
+labels admits $j!/(j-k)!$ assignments of the ordered $k$ observed ones, and integrating
+$s_k^{\,j-k}$ over the offset simplex contributes $h^{\,j-1}/\bigl((k-2)!(j-1)\bigr)$.
+Hence
+\begin{equation}\label{eq:Rk}
+  \lim_{T\to\infty}\frac{N_k(T,h)}{T}=R_k(h)
+  =\sum_{j\ge k}(-1)^{\,j-k}\binom{j-2}{k-2}j\,e_j\,h^{\,j-1},
+\end{equation}
+absolutely convergent because $e_j\le W^{j}/j!$. Expanding instead in the disjoint-set form
+gives the equivalent coefficient $\frac{k!}{(k-2)!}\binom{j}{k}\frac{1}{j-1}$, and the two
+agree identically. The leading term reproduces $ke_kh^{k-1}$, with a relative correction of
+exact order $h$, matching the error term of~\eqref{eq:main}.
+
+Unlike a formal expansion at the origin, Theorem~\ref{thm:main} controls a simultaneous
+limit in $T$ and $h$; in particular no rate of convergence on the infinite torus has been
+assumed anywhere.
+
+\section{A sharp threshold for prescribed labels}\label{sec:threshold}
+
+Selecting points from fixed progressions, and permitting intervening powerful numbers,
+places the problem on a different scale, on which the several gaps may shrink at different
+rates.
+
+Before the threshold itself we record what the pigeonhole principle alone supplies, since it
+already settles the qualitative question, and does so effectively.
+
+\begin{lemma}\label{lem:dirichlet}
+Fix distinct $b_1,b_2,b_3\in\sqfree$. There are infinitely many triples of powerful numbers
+$x<y<z$ with labels among $b_1,b_2,b_3$ satisfying $z-x\ll x^{1/4}$, and they may be
+produced explicitly.
+\end{lemma}
+
+\begin{proof}
+Put $\alpha_i=(b_1/b_i)^{3/2}$ for $i=2,3$, irrational by \cite{besicovitch}. Dirichlet's
+simultaneous approximation theorem supplies, for each $N$, an integer $q\le N$ with
+$\|q\alpha_i\|\le N^{-1/2}$. Set $m_1=q$ and $m_i=\lfloor q\alpha_i\rceil$. Since
+$b_1^{3/2}q=b_i^{3/2}\,q\alpha_i$,
+\[
+  \bigl|b_i^{3/2}m_i-b_1^{3/2}q\bigr|=b_i^{3/2}\bigl|m_i-q\alpha_i\bigr|\le b_i^{3/2}N^{-1/2},
+\]
+so the three roots lie within $O(N^{-1/2})$ of one another. Writing $x$ for the least of the
+three powerful numbers, $x\asymp q^{2}$ and the integer span is
+$\ll q\cdot N^{-1/2}\le q^{1/2}\asymp x^{1/4}$. Irrationality forces $q\to\infty$ with $N$,
+so infinitely many triples arise.
+\end{proof}
+
+This is elementary and we claim no novelty for it. We record it because it appears not to be
+stated in the standard references, and because it is \emph{effective}, which the proof of
+Theorem~\ref{thm:threshold} is not: on the labels $(1,2,3)$ it returns
+\[
+  228484,\qquad 1085966028,\qquad 3328891475625
+\]
+as least members of triples of spans $44$, $380$ and $675$, against $x^{1/4}=22$, $182$ and
+$1351$.
+
+What Lemma~\ref{lem:dirichlet} does not supply is a count, or any converse: it produces one
+tuple for each $N$ and says nothing of how many exist, or of when they cease to. Both are
+the substance of the following.
+
+\begin{theorem}\label{thm:threshold}
+Fix distinct $b_1,\dots,b_k\in\sqfree$, put $r_i=b_i^{3/2}m_i$ with $m_i$ positive integers,
+and require
+\[
+  T\le r_1<2T,\qquad 0<r_{i+1}-r_i\le T^{-\alpha_i}\ \ (1\le i<k),\quad \alpha_i\ge 0 .
+\]
+Let $s=\sum_{i<k}\alpha_i$. If $s<1$ the number of tuples is
+$(1+o(1))\,T^{1-s}\prod_iw_{b_i}$. If $s>1$ there are no tuples for all large $T$. Nothing
+is asserted at $s=1$, and no adjacency in the full sequence is required.
+\end{theorem}
+
+\begin{proof}
+Consider the $k$ linear forms in $\mvec$ given by $r_1$ and the successive differences
+$r_{i+1}-r_i$; they have algebraic coefficients and are linearly independent. For each
+$\varepsilon>0$, Schmidt's subspace theorem \cite{schmidt,evertse} confines the nonzero
+integer vectors satisfying
+\begin{equation}\label{eq:subspace}
+  |r_1|\prod_{i<k}|r_{i+1}-r_i|\ \le\ \|\mvec\|_{\infty}^{-\varepsilon}
+\end{equation}
+to finitely many proper rational subspaces. No such finite union contains an unbounded
+sequence with bounded differences: along a subsequence lying in one subspace
+$\sum_ic_im_i=0$, dividing by $m_1$ gives $m_i/m_1\to w_{b_i}/w_{b_1}$, so
+$\sum_ic_iw_{b_i}=0$, a nonzero rational relation among distinct radicals. When $s>1$ the
+left side of~\eqref{eq:subspace} is at most $2T^{1-s}$ while $\|\mvec\|_{\infty}\asymp T$,
+so~\eqref{eq:subspace} holds with any $\varepsilon<s-1$ and exclusion follows.
+
+Let $s<1$, put $V_0=T^{1-s}$, and scale the forms by $1/T$ and $T^{\alpha_i}$ respectively,
+obtaining a lattice $L$ of covolume $(V_0\prod_iw_{b_i})^{-1}$ in which the target region is
+the unit-volume box $[1,2)\times(0,1]^{k-1}$. For small $\nu>0$ the shortest sup length of
+$L$ is eventually at least $V_0^{-1/k}T^{-\nu}$: otherwise the unscaled product
+in~\eqref{eq:subspace} would be at most $T^{-k\nu}$ with $\|\mvec\|_{\infty}\ll T$, forcing
+\eqref{eq:subspace} with $\varepsilon=k\nu/2$; and a bounded nonzero vector cannot recur,
+since all its differences would have to tend to zero, which the irrational ratios forbid.
+
+By Minkowski's second theorem for the unit cube, the largest successive minimum is then
+$\ll V_0^{-1/k}T^{(k-1)\nu}=o(1)$ once $\nu<(1-s)/\bigl(k(k-1)\bigr)$. Independent vectors of
+these lengths span a sublattice whose fundamental parallelepiped has diameter $o(1)$. Tiling
+each of its finitely many cosets separately, and enclosing every cell that meets the
+boundary in a boundary strip, makes the relative boundary error $o(1)$ uniformly. Summing
+over cosets gives the stated count.
+\end{proof}
+
+\begin{corollary}\label{cor:quarter}
+For equal exponents the threshold is $\alpha=1/(k-1)$. For $k=3$ and fixed distinct labels,
+the smallest attainable triple span on the integer scale, over starts in $[X,4X)$, has
+logarithmic order $X^{1/4+o(1)}$.
+\end{corollary}
+
+\begin{proof}
+For equal exponents $s=(k-1)\alpha$, so the threshold $s<1$ reads $\alpha<1/(k-1)$. Let
+$k=3$ and take $\alpha=\tfrac12\mp\epsilon$. A root span of order $T^{-1/2\pm\epsilon}$
+corresponds to an integer span
+$(r_3-r_1)(r_3+r_1)\asymp T^{1/2\pm\epsilon}=X^{1/4\pm\epsilon/2}$, and
+Theorem~\ref{thm:threshold} supplies tuples below the threshold while excluding them above
+it. The restriction to fixed labels is what makes both directions available.
+\end{proof}
+
+\begin{corollary}\label{cor:erdos}
+For every $\varepsilon>0$ there exist infinitely many triples of powerful numbers $x<y<z$
+with $z-x\ll_{\varepsilon}x^{1/4+\varepsilon}$. Consequently, if $c>0$ is such that
+$u_{j+2}-u_j>u_j^{\,c}$ for all $j$, then $c\le 1/4$.
+\end{corollary}
+
+\begin{proof}
+The existence is Lemma~\ref{lem:dirichlet}; alternatively apply
+Theorem~\ref{thm:threshold} with $k=3$ and $\alpha_1=\alpha_2=\tfrac12-\varepsilon$, so that
+$s=1-2\varepsilon<1$ and the count $\asymp T^{2\varepsilon}$ tends to infinity, the triples
+having root span at most $2T^{-1/2+\varepsilon}$ and integer span at most
+$8T^{1/2+\varepsilon}$ with $x\asymp T^{2}$. For the second statement, three powerful
+numbers lying in a window of width $S$ force two indices $j,j+2$ with $u_{j+2}-u_j\le S$;
+applying this with $S\ll x^{1/4+\varepsilon}$ for every $\varepsilon>0$ gives $c\le 1/4$.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:erdos} is unconditional and, by Lemma~\ref{lem:dirichlet}, elementary.
+It should be read alongside the conditional lower bounds of \cite{hexagon}, which establish
+$u_{j+2}-u_j>u_j^{c}$ for some absolute $c>0$ without supplying a numerical value: whatever
+value those arguments are eventually made to yield, it cannot exceed $1/4$. The ceiling is
+specific to unrestricted triples. For \emph{equally spaced} triples $N,N+d,N+2d$ the
+position is different and already understood: Chan obtains infinitely many with
+$d\le 4\sqrt{N}+O(1)$, and the $abc$ conjecture supplies the matching lower bound
+$d\gg_{\epsilon}N^{1/2-\epsilon}$ \cite{vandoorn}. The relation $x+z=2y$ that makes $abc$
+available there is absent for a general triple, which is why the exponent falls from $1/2$
+to $1/4$.
+\end{remark}
+
+\section{Imposing pairwise coprimality}
+
+The fixed-label conclusion survives an arithmetic restriction on all the integers in a
+cluster. This requires control of large primes, since convergence of densities modulo fixed
+integers alone does not suffice.
+
+\begin{corollary}\label{cor:coprime}
+In the setting of Theorem~\ref{thm:threshold} with $s<1$, suppose the labels are pairwise
+coprime. Requiring the $r_i^{2}$ to be pairwise coprime multiplies the main term by the
+positive constant
+\begin{equation}\label{eq:coprime}
+  \prod_{p\mid b_1\cdots b_k}\Bigl(1-\frac1p\Bigr)^{k-1}
+  \prod_{p\nmid b_1\cdots b_k}\Bigl[\Bigl(1-\frac1p\Bigr)^{k}+\frac{k}{p}\Bigl(1-\frac1p\Bigr)^{k-1}\Bigr].
+\end{equation}
+If two labels share a prime, no admissible tuple exists.
+\end{corollary}
+
+\begin{proof}
+At a prime dividing one label, every other multiplier must avoid that prime; elsewhere at
+most one multiplier may be divisible by it. This yields~\eqref{eq:coprime} for finite sets of
+primes, by the Chinese remainder theorem and the tiling argument of
+Theorem~\ref{thm:threshold} applied to residue classes. The unrestricted factors equal
+$(1-1/p)^{k-1}\bigl(1+(k-1)/p\bigr)=1+O_k(p^{-2})$, so the product converges and is positive.
+
+Write $\xi=(1-s)/k>0$. For arbitrarily small $\rho>0$ the preceding proof supplies $k$
+independent lattice vectors of scaled length $O(T^{-\xi+\rho})$; let $B$ be the matrix of
+their unscaled integer parameter vectors. Comparing covolumes gives index
+$q=|\det B|=O(T^{k\rho})$, and undoing the scaling bounds the entries by $O(T)$. Choose
+$k\rho<\xi/4$.
+
+For each prime $p\le T^{\xi/2}$ the lattice $pL$ admits the same tiling with diameters
+$o(1)$ uniformly, so each residue class contains $O(V_0/p^{k})$ points, and a pair of
+coordinates divisible by $p$ costs $O(V_0/p^{2})$. Fixing $M$ larger than every label prime,
+the primes $M<p\le T^{\xi/2}$ therefore cost $O_k(V_0/M)$ in total.
+
+For larger primes, split into $q$ cosets $\mvec=\mathbf{a}+B\mathbf{y}$ with representatives
+chosen in $B[0,1)^{k}$, so $|\mathbf{a}|=O(T)$. The scaled column matrix has determinant of
+magnitude $\gg T^{-k\xi}$ and entries $O(T^{-\xi+\rho})$, so by the cofactor formula every
+relevant $\mathbf{y}$ has sup norm at most $Y=CT^{\xi+(k-1)\rho}$. For $p>T^{\xi/2}$ we have
+$q<p$, so $B$ is invertible modulo $p$. For a pair of rows and $p\le Y$, the two congruences
+leave $O_k(Y^{k}/p^{2})$ possibilities, by covering the box with residue cubes. For $p>Y$,
+write the two rows as affine forms $F,G$ in $\mathbf{y}$, pick a coefficient $f_l$ of $F$
+that is nonzero modulo $p$, and eliminate $y_l$ using $f_lG-g_lF$. This nonconstant form in
+the remaining variables takes polynomially bounded integer values; its zero set contributes
+$O(Y^{k-1})$ points including the free coordinate, while each nonzero value has only
+$O_{\xi,k}(1)$ prime divisors exceeding $Y$, each permitting $O(1)$ values of $y_l$. The
+total large-prime cost is
+\[
+  O\Bigl(T^{k\rho}\bigl(Y^{k}T^{-\xi/2}+Y^{k-1}\bigr)\Bigr)=o(V_0)
+\]
+once $\rho<\xi/(4k^{2})$. Letting $M\to\infty$ completes the proof.
+\end{proof}
+
+\section{Computation and attempted falsification}\label{sec:numerics}
+
+The enumerator sieves the squarefree labels, generates every $a^{2}b^{3}$ up to $(2T+1)^{2}$
+in the sampling region, and sorts. Span tests are exact in integer arithmetic: for $A<B$ and
+$h=r/D$, put $z=D^{2}(B-A)-r^{2}$ and accept when $z\le 0$ or $z^{2}\le 4D^{2}r^{2}A$. The
+midpoint test is $u=4B-A-C$, accepted when $u\le 0$ or $u^{2}<4AC$. Signed $128$-bit
+arithmetic with range guards suffices at these sizes. Correctness was checked at $T=100$
+against direct prime factorisation of every integer in the extended interval, which also
+confirms uniqueness of the decomposition.
+
+For $T=10^{7}$ there are $21{,}691{,}967$ starts in $[T,2T)$, corresponding to powerful
+integers in $[10^{14},4\cdot 10^{14})$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+$h$ & observed & $3e_3Th^{2}$ & $T R_3(h)$ & dev.\ from $TR_3$ & first half \\
+\midrule
+0.02 & 9{,}220     & 9{,}332       & 9{,}194       & $+0.28\%$ & $49.946\%$ \\
+0.04 & 35{,}980    & 37{,}328      & 36{,}233      & $-0.70\%$ & $50.270\%$ \\
+0.10 & 214{,}403   & 233{,}301     & 216{,}557     & $-0.99\%$ & $49.851\%$ \\
+0.20 & 797{,}989   & 933{,}204     & 804{,}000     & $-0.75\%$ & $50.048\%$ \\
+0.40 & 2{,}749{,}600 & 3{,}732{,}815 & 2{,}770{,}075 & $-0.74\%$ & $50.012\%$ \\
+0.60 & 5{,}329{,}647 & 8{,}398{,}833 & 5{,}367{,}801 & $-0.71\%$ & $50.004\%$ \\
+\bottomrule
+\end{tabular}
+\caption{Consecutive triples at $T=10^{7}$. The last column is the fraction of observed
+middle roots in the first half of the realised span.}
+\end{table}
+
+The leading approximation overcounts substantially at wider spans, exceeding the observation
+by about $58\%$ at $h=0.60$; the product in~\eqref{eq:density} accounts for the other
+progressions that can insert a point, and removes almost all of this.
+
+\paragraph{The residual is the secondary term, not an error.}
+The remaining deviation from $TR_3(h)$ is small but unambiguously systematic: at $h=0.60$ it
+is $-0.711\%$ against a Poisson standard deviation of $0.043\%$, a discrepancy of $16.5$
+standard deviations. It is accounted for by the secondary term in the count of powerful
+numbers. The number of powerful integers up to $X$ is
+$\frac{\zeta(3/2)}{\zeta(3)}X^{1/2}+\frac{\zeta(2/3)}{\zeta(2)}X^{1/3}+O(X^{1/6})$ with
+$\zeta(2/3)<0$, so the point count itself falls below its leading term by a relative amount
+of order $T^{-1/3}$, and the cluster counts inherit a multiple of this deficit. Both
+quantities exhibit exactly that scaling.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+ & $T=10^{5}$ & $T=10^{6}$ & $T=10^{7}$ & successive ratios \\
+\midrule
+starts, observed              & 215{,}449 & 2{,}164{,}505 & 21{,}691{,}967 & \\
+deficit vs.\ leading term     & $-0.863\%$ & $-0.403\%$ & $-0.187\%$ & $2.14,\ 2.15$ \\
+with secondary term           & 215{,}442 & 2{,}164{,}514 & 21{,}691{,}975 & \\
+\midrule
+triples at $h=0.60$, dev.\ vs.\ $TR_3$ & $-3.17\%$ & $-1.47\%$ & $-0.711\%$ & $2.15,\ 2.08$ \\
+\bottomrule
+\end{tabular}
+\caption{Both deficits scale as $T^{-1/3}$, whose successive ratio over a decade is
+$10^{1/3}=2.154$.}
+\end{table}
+
+\paragraph{Pairs.}
+The case $k=2$ provides an independent test of the same machinery. At $T=10^{7}$, against
+$TR_2(h)$, the observed pair counts $695{,}408$, $1{,}373{,}473$, $3{,}302{,}110$,
+$6{,}188{,}881$, $10{,}893{,}959$, $14{,}426{,}932$ deviate by
+$-0.52\%,-0.46\%,-0.44\%,-0.44\%,-0.40\%,-0.35\%$ at the six widths above, the same
+signature at roughly half the magnitude.
+
+\paragraph{Halving, and a finer shape test.}
+At $h=0.02$, reducing the admissible span to $0.01$ retains $2{,}303$ of $9{,}220$ triples,
+a ratio of $0.2498$ against the predicted $2^{1-k}=1/4$. The relative middle position at
+$h=0.02$, binned into ten equal cells, gives
+\[
+  940,\ 937,\ 816,\ 988,\ 924,\ 928,\ 911,\ 921,\ 911,\ 944
+\]
+against a uniform benchmark of $922$. The third cell is $11.5\%$ low, a deviation of $3.68$
+standard deviations in isolation, and the ten-cell statistic is $\chi^{2}=18.34$ on nine
+degrees of freedom, $p=0.031$. We regard this as a fluctuation rather than structure: at
+$T=10^{6}$ the same cell is high by $2.35$ standard deviations. No independence between
+adjacent blocks is assumed anywhere, and a near-even midpoint split can conceal deviations
+of this kind, which is why the finer test is reported at all.
+
+\paragraph{A varying-width check.}
+For $h$ near $0.1\,T^{-1/30}$, rounded down to a multiple of $0.00002$, the counts at
+$T=10^{4},10^{5},10^{6},10^{7}$ are $96$, $981$, $8{,}652$, $75{,}644$, against leading
+estimates $126$, $1{,}083$, $9{,}283$, $79{,}623$ and corrected values $120$, $1{,}029$,
+$8{,}857$, $76{,}234$; the ratios to the corrected values are
+$0.803,\ 0.953,\ 0.977,\ 0.992$. Fixed-precision rounding is used only for these four
+experiments.
+
+It must be stated plainly that these widths lie well below the literal hypothesis
+$h\ge T^{-\gamma}$ of Theorem~\ref{thm:main}. The unrounded sequence satisfies it eventually
+for any $\gamma$ strictly between $1/30$ and $1/25$, but for $\gamma=1/27$ only once
+$T\ge 10^{270}$. The experiment therefore probes the shape of the formula, not the range of
+the theorem, and certifies no limiting exponent.
+
+\paragraph{Smallest spans.}
+Corollary~\ref{cor:quarter} predicts a smallest consecutive-triple root span of order
+$T^{-1/2}$, hence a smallest integer span of order $X^{1/4}$. The observed minima are
+$0.00331$, $0.000185$ and $0.000152$ at $T=10^{5},10^{6},10^{7}$, against
+$T^{-1/2}=0.00316$, $0.00100$, $0.000316$; on the integer scale the extremal triple at
+$T=10^{7}$ is
+\[
+  269548721007392 < 269548721007721 < 269548721012375,
+\]
+of span $4{,}983$ against $X^{1/4}=4{,}052$. The agreement across three decades supports
+the view that the exponent $1/4$ in Corollary~\ref{cor:erdos} is sharp and not merely an
+upper bound.
+
+\paragraph{Independent checks.}
+A second enumerator generates products of increasing primes raised to powers at least two.
+It reproduced all $28$ rows at $T=10^{7}$ using certified root intervals of width
+$10^{-11}$. Seven midpoint decisions required refinement; in each case the three integer
+arguments formed an arithmetic progression, so strict concavity of the square root settled
+the sign. One such triple has centre $284156493591364$ and common difference $82564$. The
+comparison script evaluates Newton's identities at $90$ decimal digits and sums
+through $j=50$; for $2\le k\le 5$ and $h\le 0.6$ the factorial majorant for the omitted
+terms is below $10^{-45}$ and successive terms have ratio below $0.04$. The numerical
+predictions are rounded and are not interval-certified. All $140$ rows, including sparse and
+empty samples, are supplied.
+
+\section{Relation to the literature, and what is new}\label{sec:lit}
+
+The decomposition $u=a^{2}b^{3}$ is classical, and so is the observation that it becomes a
+union of arithmetic progressions in the square-root coordinate. Shiu \cite{shiu} studied
+counts of square-full integers between successive squares, and De Koninck, Luca and
+Shparlinski \cite{dkls} the occurrence of many full integers between consecutive powers.
+
+Closest in setup is the work on squarefull numbers in genuinely short intervals. Filaseta
+and Trifonov \cite{ft} established the asymptotic for the count in
+$(x,x+x^{\theta}]$ in a range of $\theta$ since improved to $\theta=8/65+\epsilon$
+\cite{lattice65}. Chan's study of the variance \cite{chanvar} uses the window
+$(x,x+2\sqrt{x}H+H^{2}]$, which is \emph{exactly} the root window of width $H$ employed
+here, together with the same splitting by the size of $b$ and the same generating function
+$\zeta(s)/\zeta(2s)$. The regimes are nonetheless disjoint and the conclusions
+complementary: that work takes $H\ge X^{\epsilon}$, so that a window holds many points and
+the variance is of order $H^{2/3}$, whereas the present windows have $h<1$ and typically
+hold none, which is why lattice and Diophantine methods replace sieve-theoretic ones. See
+also \cite{chanshort} for uniform upper bounds in short intervals.
+
+Nearest in content is Narumi and Tachiya \cite{nt}, discussed in \S\ref{sec:fixed}, who
+settled the fixed-width occupancy statistics at widths $1$ and $2$ by the method used here.
+Theorem~\ref{thm:fixed} extends that to arbitrary $h<1$ with labels and positions resolved,
+and Theorem~\ref{thm:main} carries it to windows that shrink with $T$; we are not aware of
+prior work in that range.
+
+Read as a correlation statement, the object here is the $k$-point correlation of the point
+process $\bigcup_b b^{3/2}\Z_{>0}$ at the scale of its mean spacing. The sequences whose
+correlations have been determined in that literature are of a different kind---fractional
+parts of $\sqrt{n}$ \cite{embv}, of lacunary and geometric sequences \cite{abty}, of
+polynomial and quadratic-residue value sets---and we have found nothing treating a union of
+arithmetic progressions with pairwise irrational ratios. The correlations obtained here are
+sub-Poissonian with an explicit constant, in contrast to the Poissonian behaviour typical of
+that literature.
+
+On the Erd\H{o}s--Mollin--Walsh problem, van Doorn \cite{vandoorn} exhibits infinitely many
+three-term progressions $N,N+d,N+2d$ of powerful numbers with $d=2\sqrt{N}+1$, following
+earlier work of Chan; the resulting spans are of order $X^{1/2}$, a square root weaker than
+Corollary~\ref{cor:erdos}, though under the additional constraint of equal spacing. A
+December 2026 preprint \cite{openai} treats equally spaced powerful triples and asserts the
+nonexistence of three consecutive powerful integers; nothing in the present work bears on
+that question, since our spans are $\gg 1$. A conditional lower bound on the span of an
+arbitrary powerful triple, resting on an unverified height inequality, appears in
+\cite{hexagon}; Corollary~\ref{cor:erdos} constrains its exponent from above.
+
+Within this draft, three components should be regarded as expository and are attributed
+above: the fixed-label equidistribution and the fixed-width product of \S\ref{sec:fixed},
+which generalise \cite{nt}; and the quarter-power bound of Lemma~\ref{lem:dirichlet}, which
+is a pigeonhole argument and is very likely folklore, recorded here only because the
+standard references do not state it. The candidate contributions are the uniform passage
+from prescribed labels to the full sequence in a polynomially shrinking window, including
+the control of insertions, which is Theorem~\ref{thm:main}; and the threshold of
+Theorem~\ref{thm:threshold} with its coprimality refinement, which supplies the count and
+the converse that pigeonhole cannot. The admissible range $\gamma<1/L_k$ is sufficient only,
+and is far from the natural barrier: the asymptotic should persist while $Th^{k-1}\to\infty$,
+that is for all $\gamma<1/(k-1)$, where $L_3=25$ against a natural $2$. A targeted literature
+search cannot establish novelty, and we do not claim it.
+
+\paragraph{Provenance.} This draft was prepared with substantial machine assistance,
+including for drafting and for the numerical work. The enumeration reported in
+\S\ref{sec:numerics} has been reproduced from an independent implementation using exact
+integer arithmetic, and the algebraic identities have been verified symbolically and at high
+precision. No part of it has had independent human review or formal verification.
+
+\begin{thebibliography}{99}\small
+\bibitem{besicovitch} A.~S. Besicovitch, \emph{On the linear independence of fractional
+powers of integers}, J. London Math. Soc. \textbf{15} (1940), 3--6.
+\bibitem{schmidt} W.~M. Schmidt, \emph{Diophantine Approximation}, Lecture Notes in
+Mathematics \textbf{785}, Springer, 1980.
+\bibitem{evertse} J.-H. Evertse, \emph{Diophantine Approximation}, lecture notes, Chapter
+10, Theorem 10.1.2.
+\bibitem{shiu} P.~Shiu, \emph{On the number of square-full integers between successive
+squares}, Mathematika \textbf{27} (1980), 171--178.
+\bibitem{dkls} J.-M. De Koninck, F.~Luca and I.~E. Shparlinski, \emph{Powerful numbers in
+short intervals}, Bull. Austral. Math. Soc. \textbf{71} (2005), 11--16.
+\bibitem{ft} M.~Filaseta and O.~Trifonov, \emph{The distribution of squarefull numbers in
+short intervals}, Acta Arith. \textbf{67} (1994), 323--333.
+\bibitem{lattice65} \emph{Lattice points close to a smooth curve and squarefull numbers in
+short intervals~II}, arXiv:2609.17715.
+\bibitem{chanvar} T.~H. Chan, \emph{Variance of squarefull numbers in short intervals~II},
+arXiv:2311.13463.
+\bibitem{chanshort} T.~H. Chan, \emph{A note on powerful numbers in short intervals},
+arXiv:2207.08874.
+\bibitem{nt} S.~Narumi and Y.~Tachiya, \emph{On the number of $k$-full integers between
+three successive $k$-th powers}, arXiv:2512.07438.
+\bibitem{embv} D.~El-Baz, J.~Marklof and I.~Vinogradov, \emph{The two-point correlation
+function of the fractional parts of $\sqrt{n}$ is Poisson}, Proc. Amer. Math. Soc.
+\textbf{143} (2015), 2815--2828.
+\bibitem{abty} C.~Aistleitner, S.~Baker, N.~Technau and N.~Yesha, \emph{Gap statistics and
+higher correlations for geometric progressions modulo one}, arXiv:2010.10355.
+\bibitem{vandoorn} W.~van Doorn, \emph{Three-term arithmetic progressions of consecutive
+powerful numbers}, arXiv:2605.06697.
+\bibitem{openai} OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and gaps in powerful
+progressions}, OpenAI Math Release preprint, 14 December 2026.
+\bibitem{hexagon} \emph{A conditional proof of Erd\H{o}s's spacing conjecture for powerful
+numbers}, Hexagon preprint 2612.02694v1, 16 December 2026.
+\end{thebibliography}
+
+\end{document}

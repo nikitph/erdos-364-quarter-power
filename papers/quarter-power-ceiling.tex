@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+
+\title{\bfseries A quarter-power ceiling for Erd\H{o}s's spacing\\ conjecture on powerful numbers}
+\author{Nikit Phadke}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+
+\begin{abstract}\noindent
+Erd\H{o}s conjectured that the powerful numbers $u_1<u_2<\cdots$ satisfy
+$u_{j+2}-u_j>u_j^{c}$ for some absolute $c>0$. We observe that Dirichlet's simultaneous
+approximation theorem produces infinitely many triples of powerful numbers of span
+$O(x^{1/4})$, so that necessarily $c\le 1/4$. The argument is elementary and effective, and the
+numerical evidence available to us is consistent with $1/4$ being the correct exponent. The
+bound is specific to unrestricted triples: for equally spaced triples the answer is $1/2$.
+\end{abstract}
+
+\section{Statement}
+
+A positive integer is \emph{powerful} if $p\mid n$ implies $p^{2}\mid n$. Write
+$u_1<u_2<\cdots$ for the powerful numbers. Erd\H{o}s \cite{erdos} asked whether there are
+three consecutive powerful integers, believed not, and in the same place proposed the
+stronger quantitative statement that
+\begin{equation}\label{eq:erdos}
+  u_{j+2}-u_j\ >\ u_j^{\,c}
+\end{equation}
+for some absolute constant $c>0$. This is the spacing variant of Erd\H{o}s problem
+$364$ \cite{eproblems}; a triple of consecutive powerful integers would have span two, so
+\eqref{eq:erdos} confines any such triple to $u_j<2^{1/c}$.
+
+Several recent arguments establish \eqref{eq:erdos} conditionally without producing a
+numerical value for $c$. The purpose of this note is to record the complementary bound, which we have not found
+stated in the literature, and which costs three lines.
+
+\begin{theorem}\label{thm:main}
+There are infinitely many triples of powerful numbers $x<y<z$ with
+\[
+  z-x\ =\ O\bigl(x^{1/4}\bigr).
+\]
+Such triples may be produced explicitly. Consequently any constant $c$ admissible
+in~\eqref{eq:erdos} satisfies $c\le 1/4$.
+\end{theorem}
+
+\section{Proof}
+
+Every powerful number is uniquely $a^{2}b^{3}$ with $b$ squarefree, so in the square-root
+coordinate the powerful numbers with label $b$ form the arithmetic progression
+$b^{3/2}\Z_{>0}$. Fix three distinct squarefree labels $b_1,b_2,b_3$ and put
+\[
+  \alpha_i=(b_1/b_i)^{3/2}\qquad (i=2,3),
+\]
+which are irrational, indeed $\Q$-linearly independent together with $1$, because
+$b^{-3/2}=\sqrt{b}/b^{2}$ and the square roots of distinct squarefree integers are
+$\Q$-linearly independent \cite{besicovitch}.
+
+By the simultaneous form of Dirichlet's theorem there are infinitely many positive
+integers $q$ with
+\[
+  \|q\alpha_2\|<q^{-1/2},\qquad \|q\alpha_3\|<q^{-1/2},
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer. Fix such a $q$, set $m_1=q$ and
+$m_i=\lfloor q\alpha_i\rceil$ for $i=2,3$, and let $r_i=b_i^{3/2}m_i$. Since
+$b_1^{3/2}q=b_i^{3/2}\,q\alpha_i$,
+\[
+  |r_i-r_1|\;=\;b_i^{3/2}\,|m_i-q\alpha_i|\;<\;b_i^{3/2}q^{-1/2}\qquad(i=2,3),
+\]
+so the three roots lie within $O_{b_1,b_2,b_3}(q^{-1/2})$ of one another. The integers
+$r_i^{2}=b_i^{3}m_i^{2}$ are powerful, and they are pairwise distinct, since $r_i=r_j$ with
+$i\neq j$ would force $b_ib_j$ to be a perfect square, impossible for distinct squarefree
+integers. Writing $x<y<z$ for the three in increasing order, $x\asymp q^{2}$ and
+\[
+  z-x\;=\;(r_{\max}-r_{\min})(r_{\max}+r_{\min})\;\ll\;q^{-1/2}\cdot q\;=\;q^{1/2}
+  \;\asymp\;x^{1/4}.
+\]
+Distinct $q$ yield distinct triples, and admissible $q$ are infinite in number.
+
+For the final assertion, suppose $c$ is admissible in~\eqref{eq:erdos}. Three powerful
+numbers inside a window of width $S$ force a pair of indices $j,j+2$ with
+$u_{j+2}-u_j\le S$: between the least and greatest of the three there lie at least three
+powerful numbers, hence some three consecutive ones. Taking $S=O(x^{1/4})$ along the
+sequence above gives $u_j^{\,c}<O(u_j^{1/4})$ for infinitely many $j$, whence $c\le 1/4$.
+\qed
+
+\section{Examples}
+
+Unlike arguments resting on the subspace theorem, the proof is effective: running the
+pigeonhole search directly yields the triples below, all verified powerful by
+factorisation.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrr}
+\toprule
+labels & triple & span & $x^{1/4}$ & ratio\\
+\midrule
+$(1,2,3)$ & $228484,\ 228488,\ 228528$ & $44$ & $22$ & $2.01$\\
+$(2,3,5)$ & $692664075,\ 692664200,\ 692664500$ & $425$ & $162$ & $2.62$\\
+$(1,2,3)$ & $1085966028,\ 1085966116,\ 1085966408$ & $380$ & $182$ & $2.09$\\
+$(1,2,3)$ & $3328891475625,\ 3328891475912,\ 3328891476300$ & $675$ & $1351$ & $0.50$\\
+\bottomrule
+\end{tabular}
+\caption{Triples of powerful numbers from Dirichlet's theorem. For instance
+$228484=2^{2}\!\cdot\!239^{2}$, $228488=2^{3}\!\cdot\!13^{4}$,
+$228528=2^{4}\!\cdot\!3^{3}\!\cdot\!23^{2}$.}
+\end{table}
+
+\section{Is $1/4$ sharp?}
+
+The heuristic says yes. The powerful numbers up to $X$ number
+$\frac{\zeta(3/2)}{\zeta(3)}X^{1/2}(1+o(1))$, so a window of width $Y$ near $X$ holds about
+$Y/\sqrt{X}$ of them on average, and the expected number of triples of span at most $Y$
+with least member in $[X,4X)$ is of order
+\[
+  \sqrt{X}\cdot\Bigl(\frac{Y}{\sqrt{X}}\Bigr)^{2}=\frac{Y^{2}}{\sqrt{X}},
+\]
+which passes $1$ exactly at $Y\asymp X^{1/4}$. An exhaustive enumeration of the powerful
+numbers in $[10^{14},4\cdot 10^{14})$ bears this out: the smallest span of three
+consecutive powerful numbers with least member in that range is
+\[
+  269548721012375-269548721007392=4983,
+\]
+against $x^{1/4}=4052$. Over $[10^{10},4\cdot 10^{10})$ and
+$[10^{12},4\cdot 10^{12})$ the corresponding minima are $719$ and $675$ against
+$x^{1/4}=329$ and $1351$. The three minima are
+too few, and too noisy, to constitute confirmation---their ratios to $x^{1/4}$ are $2.18$,
+$0.50$ and $1.23$, as one expects of a minimum taken over a range---but they are consistent
+with $1/4$ being the truth and not merely a ceiling. A matching lower bound is of course
+exactly the content of \eqref{eq:erdos} in its strongest form.
+
+\begin{remark}
+The ceiling is specific to triples with no constraint on the two gaps. For \emph{equally
+spaced} triples $N,N+d,N+2d$ of powerful numbers the position is different and better
+understood: Chan constructed infinitely many with $d\le 4\sqrt{N}+O(1)$, van Doorn sharpened
+this to $d=2\sqrt{N}+1$, and the $abc$ conjecture implies the matching lower bound
+$d\gg_{\epsilon}N^{1/2-\epsilon}$ \cite{vandoorn}. The relation $x+z=2y$ that puts $abc$ at
+one's disposal there has no analogue for a general triple, and the attainable exponent falls
+from $1/2$ to $1/4$.
+\end{remark}
+
+\begin{remark}
+The argument is elementary, and the author makes no claim of novelty; an observation of this
+kind was very likely known to Erd\H{o}s, which may be why \eqref{eq:erdos} was posed with an
+unspecified $c$ rather than a named one. It is written down here because the sources we have consulted
+record no ceiling at all, and because several current lines of work on \eqref{eq:erdos} are
+pursuing a value of $c$ without one in view.
+\end{remark}
+
+\begin{thebibliography}{9}\small
+\bibitem{besicovitch} A.~S. Besicovitch, \emph{On the linear independence of fractional
+powers of integers}, J. London Math. Soc. \textbf{15} (1940), 3--6.
+\bibitem{erdos} P.~Erd\H{o}s, \emph{Problems and results on number theoretic properties of
+consecutive integers and related questions}, 1976, p.~31.
+\bibitem{eproblems} T.~F. Bloom, \emph{Erd\H{o}s Problem \#364},
+\url{https://www.erdosproblems.com/364}.
+\bibitem{vandoorn} W.~van Doorn, \emph{Three-term arithmetic progressions of consecutive
+powerful numbers}, arXiv:2605.06697.
+\end{thebibliography}
+
+\end{document}
